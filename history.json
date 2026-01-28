@@ -1,0 +1,38 @@
+[
+  {
+    "datetime": "2026-01-28 10:56:20",
+    "filename": "jjjjj.png",
+    "total_toys": 8,
+    "most_common_toy": "car"
+  },
+  {
+    "datetime": "2026-01-28 10:57:38",
+    "filename": "ii.png",
+    "total_toys": 1,
+    "most_common_toy": "teddy bear"
+  },
+  {
+    "datetime": "2026-01-28 11:01:50",
+    "filename": "ii.png",
+    "total_toys": 1,
+    "most_common_toy": "teddy bear"
+  },
+  {
+    "datetime": "2026-01-28 11:08:03",
+    "filename": "ii.png",
+    "total_toys": 1,
+    "most_common_toy": "teddy bear"
+  },
+  {
+    "datetime": "2026-01-28 11:10:18",
+    "filename": "jjjjj.png",
+    "total_toys": 8,
+    "most_common_toy": "car"
+  },
+  {
+    "datetime": "2026-01-28 13:35:56",
+    "filename": "toys.png",
+    "total_toys": 2,
+    "most_common_toy": "teddy bear, car"
+  }
+]

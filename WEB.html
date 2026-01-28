@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Учёт игрушек в детском саду</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #B6FFFF;
+    text-align: center;
+    margin: 0;
+    padding: 40px;
+}
+
+h1 {
+    font-size: 42px;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+button {
+    font-size: 16px;
+    padding: 14px 26px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+.upload {
+    background: #1aa260;
+    color: white;
+    border: none;
+}
+
+.analyze {
+    background: white;
+    border: 2px solid black;
+}
+
+.results {
+    margin: 30px auto;
+    max-width: 500px;
+    text-align: left;
+}
+
+img {
+    margin-top: 20px;
+    max-width: 300px;
+    border-radius: 10px;
+}
+
+.file-name {
+    margin-top: 10px;
+    font-size: 16px;
+    color: #333;
+}
+
+.download-links {
+    margin-top: 20px;
+}
+
+.download-links a {
+    font-size: 16px;
+    margin: 0 10px;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Учёт игрушек в детском саду</h1>
+
+{% if result_text %}
+<div style="margin:20px; font-size:18px;">
+    {{ result_text }}
+</div>
+{% endif %}
+
+{% if image_url %}
+<img src="{{ image_url }}">
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+    <div class="buttons">
+        <input type="file" name="file" hidden id="fileInput" required>
+        <button type="button" class="upload"
+            onclick="document.getElementById('fileInput').click()">
+            Загрузить изображение
+        </button>
+        <button type="submit" class="analyze">Анализировать</button>
+    </div>
+    <div class="file-name" id="fileName"></div>
+</form>
+
+<div class="download-links">
+    <a href="/download_json">📄 Скачать JSON</a>
+    <a href="/download">📄 Скачать Excel</a>
+</div>
+
+{% if error_msg %}
+<p style="color:red">{{ error_msg }}</p>
+{% endif %}
+
+<script>
+document.getElementById('fileInput').addEventListener('change', function(){
+    var fileName = this.files[0] ? this.files[0].name : '';
+    document.getElementById('fileName').textContent = fileName;
+});
+</script>
+
+</body>
+</html>
